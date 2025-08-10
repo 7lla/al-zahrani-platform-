@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة التوظيف - الزهراني</title>
+    <style>
+        /* التصميم الجديد - ألوان متجددة */
+        :root {
+            --primary-color: #1a5276;
+            --secondary-color: #2980b9;
+            --accent-color: #e67e22;
+            --light-color: #f9f9f9;
+            --dark-color: #2c3e50;
+            --success-color: #27ae60;
+            --danger-color: #e74c3c;
+            --border-radius: 10px;
+            --box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* التصميم الجديد للهيدر */
+        .header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            border-bottom: 5px solid var(--accent-color);
+            box-shadow: var(--box-shadow);
+        }
+
+        .logo {
+            height: 80px;
+            margin-bottom: 10px;
+        }
+
+        /* قسم الإعلانات */
+        .announcements {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: var(--box-shadow);
+            border-right: 5px solid var(--accent-color);
+        }
+
+        .announcement {
+            padding: 15px;
+            margin-bottom: 15px;
+            border-bottom: 1px dashed #ddd;
+        }
+
+        .announcement h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        /* نموذج التقديم */
+        .application-form {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            margin: 20px 0;
+            box-shadow: var(--box-shadow);
+        }
+
+        .form-title {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 1.5rem;
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: var(--dark-color);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: var(--secondary-color);
+            outline: none;
+        }
+
+        .upload-group {
+            margin-bottom: 20px;
+        }
+
+        .upload-label {
+            display: block;
+            border: 2px dashed #ddd;
+            padding: 30px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background-color: #f9f9f9;
+        }
+
+        .upload-label:hover {
+            border-color: var(--secondary-color);
+            background-color: #f0f8ff;
+        }
+
+        .upload-preview {
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .upload-preview img {
+            max-width: 100%;
+            max-height: 200px;
+            border-radius: var(--border-radius);
+            border: 1px solid #ddd;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: #95a5a6;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #7f8c8d;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        /* رسائل النظام */
+        .alert {
+            padding: 15px;
+            border-radius: var(--border-radius);
+            margin: 20px 0;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .alert-success {
+            background-color: rgba(39, 174, 96, 0.2);
+            color: var(--success-color);
+            border: 1px solid var(--success-color);
+        }
+
+        .alert-danger {
+            background-color: rgba(231, 76, 60, 0.2);
+            color: var(--danger-color);
+            border: 1px solid var(--danger-color);
+        }
+
+        /* لوحة التحكم */
+        .admin-panel {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            margin: 20px 0;
+            box-shadow: var(--box-shadow);
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--accent-color);
+        }
+
+        .admin-actions {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .search-box {
+            flex: 1;
+            display: flex;
+        }
+
+        .search-box input {
+            border-top-right-radius: 0;
+            border-bottom-right-radius: 0;
+        }
+
+        .search-box button {
+            border-top-left-radius: 0;
+            border-bottom-left-radius: 0;
+        }
+
+        .applications-list {
+            margin-top: 30px;
+        }
+
+        .list-item {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 15px;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            align-items: center;
+        }
+
+        .list-header {
+            font-weight: bold;
+            background-color: #f5f7fa;
+            border-radius: var(--border-radius);
+        }
+
+        .status-badge {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .status-pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        .status-approved {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .status-rejected {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        /* إخفاء العناصر */
+        .hidden {
+            display: none;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .list-item {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .admin-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- واجهة المتقدمين -->
+    <div id="userInterface">
+        <header class="header">
+            <div class="container">
+                <img src="https://res.cloudinary.com/dysxdaa2u/image/upload/v1754813649/bsxB90Z-removebg-preview-removebg-preview_thsohf.png" 
+                     alt="شعار المنصة" class="logo">
+                <h1>منصة التوظيف - الزهراني</h1>
+                <p>سجل طلبك للتوظيف في مشاريعنا</p>
+            </div>
+        </header>
+
+        <main class="container">
+            <!-- قسم الإعلانات -->
+            <section class="announcements">
+                <h2><i class="fas fa-bullhorn"></i> الوظائف المتاحة</h2>
+                <div id="jobsContainer">
+                    <div class="announcement">
+                        <h3>مشروع الرياض الجديدة</h3>
+                        <p>مطلوب مناديب توصيل لشركة الزهراني في منطقة الرياض</p>
+                        <p><strong>الشروط:</strong> رخصة قيادة سارية، إقامة سارية</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- نموذج التقديم -->
+            <section class="application-form">
+                <h2 class="form-title">نموذج التقديم للوظيفة</h2>
+                
+                <form id="applicationForm">
+                    <div class="form-group">
+                        <label for="iqamaNumber">رقم الإقامة</label>
+                        <input type="text" id="iqamaNumber" class="form-control" placeholder="10-14 رقم" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="fullName">الاسم الكامل</label>
+                        <input type="text" id="fullName" class="form-control" placeholder="كما في الإقامة" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phoneNumber">رقم الجوال</label>
+                        <input type="tel" id="phoneNumber" class="form-control" placeholder="05XXXXXXXX" required>
+                    </div>
+                    
+                    <div class="upload-group">
+                        <label for="iqamaPhoto" class="upload-label">
+                            <h4>صورة الإقامة</h4>
+                            <p>اضغط لرفع صورة الإقامة</p>
+                            <input type="file" id="iqamaPhoto" accept="image/*" style="display: none;" required>
+                            <div class="upload-preview" id="iqamaPreview"></div>
+                        </label>
+                    </div>
+                    
+                    <div class="upload-group">
+                        <label for="licensePhoto" class="upload-label">
+                            <h4>رخصة القيادة</h4>
+                            <p>اضغط لرفع صورة الرخصة</p>
+                            <input type="file" id="licensePhoto" accept="image/*" style="display: none;" required>
+                            <div class="upload-preview" id="licensePreview"></div>
+                        </label>
+                    </div>
+                    
+                    <div class="upload-group">
+                        <label for="personalPhoto" class="upload-label">
+                            <h4>الصورة الشخصية</h4>
+                            <p>اضغط لرفع صورتك الشخصية</p>
+                            <input type="file" id="personalPhoto" accept="image/*" style="display: none;" required>
+                            <div class="upload-preview" id="personalPreview"></div>
+                        </label>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="reset" class="btn btn-secondary">إعادة تعيين</button>
+                        <button type="submit" class="btn btn-primary">تقديم الطلب</button>
+                    </div>
+                </form>
+                
+                <div id="message" class="alert hidden"></div>
+            </section>
+        </main>
+    </div>
+
+    <!-- لوحة التحكم (مخفية للمستخدمين العاديين) -->
+    <div id="adminInterface" class="hidden">
+        <header class="header">
+            <div class="container">
+                <h1>لوحة تحكم المشرف - الزهراني</h1>
+            </div>
+        </header>
+
+        <main class="container">
+            <div class="admin-panel">
+                <div class="admin-header">
+                    <h2>إدارة طلبات التوظيف</h2>
+                    <button id="logoutBtn" class="btn btn-secondary">تسجيل الخروج</button>
+                </div>
+                
+                <div class="admin-actions">
+                    <div class="search-box">
+                        <input type="text" id="searchInput" class="form-control" placeholder="ابحث برقم الإقامة أو الاسم">
+                        <button id="searchBtn" class="btn btn-primary">بحث</button>
+                    </div>
+                    <select id="statusFilter" class="form-control">
+                        <option value="all">جميع الطلبات</option>
+                        <option value="pending">قيد الانتظار</option>
+                        <option value="approved">مقبولة</option>
+                        <option value="rejected">مرفوضة</option>
+                    </select>
+                </div>
+                
+                <div class="applications-list">
+                    <div class="list-item list-header">
+                        <div>رقم الإقامة</div>
+                        <div>الاسم</div>
+                        <div>الجوال</div>
+                        <div>الحالة</div>
+                        <div>التاريخ</div>
+                        <div>الإجراءات</div>
+                    </div>
+                    <div id="applicationsContainer">
+                        <!-- سيتم ملؤها بالبيانات -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- قسم إدارة الإعلانات -->
+            <div class="admin-panel">
+                <h2>إدارة الإعلانات والوظائف</h2>
+                
+                <form id="jobForm">
+                    <div class="form-group">
+                        <label for="jobTitle">عنوان الوظيفة</label>
+                        <input type="text" id="jobTitle" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="jobDescription">وصف الوظيفة</label>
+                        <textarea id="jobDescription" class="form-control" rows="4" required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="jobRequirements">الشروط والمتطلبات</label>
+                        <textarea id="jobRequirements" class="form-control" rows="3" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">نشر الإعلان</button>
+                </form>
+                
+                <div class="applications-list" style="margin-top: 30px;">
+                    <h3>الإعلانات النشطة</h3>
+                    <div id="jobsList">
+                        <!-- سيتم ملؤها بالبيانات -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js"></script>
+    
+    <!-- Font Awesome -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    
+    <script>
+        // تهيئة Firebase
+        const firebaseConfig = {
+            apiKey: "AIzaSyAyowWAzM5tpmNVxx_1XoxZpQIRSKkRExA",
+            authDomain: "al-zahrani-platform.firebaseapp.com",
+            projectId: "al-zahrani-platform",
+            storageBucket: "al-zahrani-platform.appspot.com",
+            messagingSenderId: "69640690245",
+            appId: "1:69640690245:web:580a8113c9a751771aa12c"
+        };
+        
+        // Initialize Firebase
+        const app = firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+        const storage = firebase.storage();
+        
+        // بيانات الدخول للمشرف
+        const ADMIN_CREDENTIALS = {
+            username: "علاء",
+            password: "00"
+        };
+        
+        // عناصر DOM
+        const userInterface = document.getElementById("userInterface");
+        const adminInterface = document.getElementById("adminInterface");
+        const applicationForm = document.getElementById("applicationForm");
+        const messageBox = document.getElementById("message");
+        
+        // التحقق من رابط الصفحة لمعرفة الواجهة المطلوبة
+        if(window.location.href.includes("admin.html")) {
+            showAdminLogin();
+        } else {
+            userInterface.style.display = "block";
+            loadJobs();
+        }
+        
+        // دالة تسجيل الدخول للمشرف
+        function showAdminLogin() {
+            userInterface.style.display = "none";
+            
+            const loginForm = `
+                <div class="admin-panel" style="max-width: 500px; margin: 50px auto;">
+                    <h2 style="text-align: center; margin-bottom: 30px;">تسجيل دخول المشرف</h2>
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label for="adminUsername">اسم المستخدم</label>
+                            <input type="text" id="adminUsername" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="adminPassword">كلمة المرور</label>
+                            <input type="password" id="adminPassword" class="form-control" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">دخول</button>
+                    </form>
+                </div>
+            `;
+            
+            document.querySelector("main").innerHTML = loginForm;
+            
+            document.getElementById("loginForm").addEventListener("submit", function(e) {
+                e.preventDefault();
+                
+                const username = document.getElementById("adminUsername").value;
+                const password = document.getElementById("adminPassword").value;
+                
+                if(username === ADMIN_CREDENTIALS.username && password === ADMIN_CREDENTIALS.password) {
+                    userInterface.style.display = "none";
+                    adminInterface.style.display = "block";
+                    loadApplications();
+                    loadAdminJobs();
+                } else {
+                    alert("اسم المستخدم أو كلمة المرور غير صحيحة");
+                }
+            });
+        }
+        
+        // دالة رفع الصور
+        async function uploadFile(file, path) {
+            const storageRef = storage.ref(path);
+            await storageRef.put(file);
+            return await storageRef.getDownloadURL();
+        }
+        
+        // دالة تقديم الطلب
+        applicationForm.addEventListener("submit", async function(e) {
+            e.preventDefault();
+            
+            const iqamaNumber = document.getElementById("iqamaNumber").value;
+            const fullName = document.getElementById("fullName").value;
+            const phoneNumber = document.getElementById("phoneNumber").value;
+            const iqamaPhoto = document.getElementById("iqamaPhoto").files[0];
+            const licensePhoto = document.getElementById("licensePhoto").files[0];
+            const personalPhoto = document.getElementById("personalPhoto").files[0];
+            
+            // التحقق من البيانات
+            if(!iqamaNumber || !fullName || !phoneNumber || !iqamaPhoto || !licensePhoto || !personalPhoto) {
+                showMessage("يرجى ملء جميع الحقول ورفع جميع المستندات", "danger");
+                return;
+            }
+            
+            try {
+                // رفع الصور
+                showMessage("جارٍ رفع المستندات وتقديم الطلب...", "info");
+                
+                const [iqamaUrl, licenseUrl, personalUrl] = await Promise.all([
+                    uploadFile(iqamaPhoto, `applications/${iqamaNumber}_iqama.jpg`),
+                    uploadFile(licensePhoto, `applications/${iqamaNumber}_license.jpg`),
+                    uploadFile(personalPhoto, `applications/${iqamaNumber}_personal.jpg`)
+                ]);
+                
+                // حفظ البيانات في Firestore
+                await db.collection("applications").add({
+                    iqamaNumber,
+                    fullName,
+                    phoneNumber,
+                    iqamaPhoto: iqamaUrl,
+                    licensePhoto: licenseUrl,
+                    personalPhoto: personalUrl,
+                    status: "pending",
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                    jobId: "current_job" // يمكن تعديله حسب الوظيفة المحددة
+                });
+                
+                showMessage("تم تقديم طلبك بنجاح، شكراً لك!", "success");
+                applicationForm.reset();
+                document.getElementById("iqamaPreview").innerHTML = "";
+                document.getElementById("licensePreview").innerHTML = "";
+                document.getElementById("personalPreview").innerHTML = "";
+                
+            } catch (error) {
+                console.error("Error submitting application:", error);
+                showMessage("حدث خطأ أثناء تقديم الطلب: " + error.message, "danger");
+            }
+        });
+        
+        // دالة عرض الرسائل
+        function showMessage(message, type) {
+            messageBox.textContent = message;
+            messageBox.className = `alert alert-${type}`;
+            messageBox.style.display = "block";
+            
+            setTimeout(() => {
+                messageBox.style.display = "none";
+            }, 5000);
+        }
+        
+        // معاينة الصور قبل الرفع
+        function setupImagePreviews() {
+            const setupPreview = (inputId, previewId) => {
+                const input = document.getElementById(inputId);
+                const preview = document.getElementById(previewId);
+                
+                input.addEventListener("change", function() {
+                    if (input.files && input.files[0]) {
+                        const reader = new FileReader();
+                        
+                        reader.onload = function(e) {
+                            preview.innerHTML = `<img src="${e.target.result}" alt="Preview">`;
+                        };
+                        
+                        reader.readAsDataURL(input.files[0]);
+                    }
+                });
+            };
+            
+            setupPreview("iqamaPhoto", "iqamaPreview");
+            setupPreview("licensePhoto", "licensePreview");
+            setupPreview("personalPhoto", "personalPreview");
+        }
+        
+        // دالة تحميل الوظائف للمتقدمين
+        async function loadJobs() {
+            try {
+                const snapshot = await db.collection("jobs").where("active", "==", true).get();
+                const jobsContainer = document.getElementById("jobsContainer");
+                
+                if (snapshot.empty) {
+                    jobsContainer.innerHTML = "<p>لا توجد وظائف متاحة حالياً</p>";
+                    return;
+                }
+                
+                jobsContainer.innerHTML = "";
+                snapshot.forEach(doc => {
+                    const job = doc.data();
+                    const jobElement = document.createElement("div");
+                    jobElement.className = "announcement";
+                    jobElement.innerHTML = `
+                        <h3>${job.title}</h3>
+                        <p>${job.description}</p>
+                        <p><strong>الشروط:</strong> ${job.requirements}</p>
+                    `;
+                    jobsContainer.appendChild(jobElement);
+                });
+            } catch (error) {
+                console.error("Error loading jobs:", error);
+            }
+        }
+        
+        // دالة تحميل الطلبات للمشرف
+        async function loadApplications(filter = "all", searchTerm = "") {
+            try {
+                let query = db.collection("applications").orderBy("createdAt", "desc");
+                
+                if (filter !== "all") {
+                    query = query.where("status", "==", filter);
+                }
+                
+                if (searchTerm) {
+                    // يمكن تحسين البحث ليشمل الاسم أيضاً
+                    query = query.where("iqamaNumber", ">=", searchTerm)
+                                 .where("iqamaNumber", "<=", searchTerm + "\uf8ff");
+                }
+                
+                const snapshot = await query.get();
+                const container = document.getElementById("applicationsContainer");
+                
+                if (snapshot.empty) {
+                    container.innerHTML = "<div class='list-item'>لا توجد طلبات</div>";
+                    return;
+                }
+                
+                container.innerHTML = "";
+                snapshot.forEach(doc => {
+                    const app = doc.data();
+                    const statusClass = `status-${app.status}`;
+                    
+                    const appElement = document.createElement("div");
+                    appElement.className = "list-item";
+                    appElement.innerHTML = `
+                        <div>${app.iqamaNumber}</div>
+                        <div>${app.fullName}</div>
+                        <div>${app.phoneNumber}</div>
+                        <div><span class="status-badge ${statusClass}">${getStatusText(app.status)}</span></div>
+                        <div>${app.createdAt?.toDate().toLocaleDateString("ar-SA") || "غير معروف"}</div>
+                        <div>
+                            <button class="btn btn-primary view-btn" data-id="${doc.id}">عرض</button>
+                        </div>
+                    `;
+                    container.appendChild(appElement);
+                });
+                
+                // إضافة أحداث لأزرار العرض
+                document.querySelectorAll(".view-btn").forEach(btn => {
+                    btn.addEventListener("click", () => viewApplication(btn.dataset.id));
+                });
+                
+            } catch (error) {
+                console.error("Error loading applications:", error);
+            }
+        }
+        
+        // دالة تحميل إعلانات الوظائف للمشرف
+        async function loadAdminJobs() {
+            try {
+                const snapshot = await db.collection("jobs").orderBy("createdAt", "desc").get();
+                const container = document.getElementById("jobsList");
+                
+                if (snapshot.empty) {
+                    container.innerHTML = "<div class='list-item'>لا توجد إعلانات</div>";
+                    return;
+                }
+                
+                container.innerHTML = "";
+                snapshot.forEach(doc => {
+                    const job = doc.data();
+                    
+                    const jobElement = document.createElement("div");
+                    jobElement.className = "list-item";
+                    jobElement.innerHTML = `
+                        <div><strong>${job.title}</strong></div>
+                        <div>${job.description}</div>
+                        <div>${job.requirements}</div>
+                        <div>
+                            <button class="btn btn-danger delete-job" data-id="${doc.id}">حذف</button>
+                        </div>
+                    `;
+                    container.appendChild(jobElement);
+                });
+                
+                // إضافة أحداث لأزرار الحذف
+                document.querySelectorAll(".delete-job").forEach(btn => {
+                    btn.addEventListener("click", () => deleteJob(btn.dataset.id));
+                });
+                
+            } catch (error) {
+                console.error("Error loading jobs:", error);
+            }
+        }
+        
+        // دالة عرض تفاصيل الطلب
+        async function viewApplication(appId) {
+            try {
+                const doc = await db.collection("applications").doc(appId).get();
+                if (!doc.exists) return;
+                
+                const app = doc.data();
+                
+                // يمكن تطوير هذه الدالة لعرض تفاصيل الطلب في نافذة منبثقة
+                alert(`تفاصيل الطلب:
+رقم الإقامة: ${app.iqamaNumber}
+الاسم: ${app.fullName}
+الجوال: ${app.phoneNumber}
+الحالة: ${getStatusText(app.status)}`);
+                
+            } catch (error) {
+                console.error("Error viewing application:", error);
+            }
+        }
+        
+        // دالة نشر وظيفة جديدة
+        document.getElementById("jobForm")?.addEventListener("submit", async function(e) {
+            e.preventDefault();
+            
+            const title = document.getElementById("jobTitle").value;
+            const description = document.getElementById("jobDescription").value;
+            const requirements = document.getElementById("jobRequirements").value;
+            
+            try {
+                await db.collection("jobs").add({
+                    title,
+                    description,
+                    requirements,
+                    active: true,
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                });
+                
+                alert("تم نشر الإعلان بنجاح");
+                document.getElementById("jobForm").reset();
+                loadAdminJobs();
+                loadJobs(); // تحديث الوظائف للمتقدمين
+                
+            } catch (error) {
+                console.error("Error adding job:", error);
+                alert("حدث خطأ أثناء نشر الإعلان");
+            }
+        });
+        
+        // دالة حذف وظيفة
+        async function deleteJob(jobId) {
+            if (confirm("هل أنت متأكد من حذف هذا الإعلان؟")) {
+                try {
+                    await db.collection("jobs").doc(jobId).delete();
+                    loadAdminJobs();
+                    loadJobs(); // تحديث الوظائف للمتقدمين
+                } catch (error) {
+                    console.error("Error deleting job:", error);
+                }
+            }
+        }
+        
+        // دوال مساعدة
+        function getStatusText(status) {
+            switch (status) {
+                case "pending": return "قيد الانتظار";
+                case "approved": return "مقبولة";
+                case "rejected": return "مرفوضة";
+                default: return status;
+            }
+        }
+        
+        // تهيئة الصفحة
+        document.addEventListener("DOMContentLoaded", function() {
+            setupImagePreviews();
+            
+            // أحداث لوحة التحكم
+            if (document.getElementById("statusFilter")) {
+                document.getElementById("statusFilter").addEventListener("change", function() {
+                    loadApplications(this.value);
+                });
+            }
+            
+            if (document.getElementById("searchBtn")) {
+                document.getElementById("searchBtn").addEventListener("click", function() {
+                    const searchTerm = document.getElementById("searchInput").value;
+                    loadApplications("all", searchTerm);
+                });
+            }
+            
+            if (document.getElementById("logoutBtn")) {
+                document.getElementById("logoutBtn").addEventListener("click", function() {
+                    if (confirm("هل تريد تسجيل الخروج؟")) {
+                        window.location.href = "admin.html";
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
